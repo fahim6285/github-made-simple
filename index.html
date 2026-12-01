@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Made Simple: Beginner to Moderate Guide Book</title>
+<meta name="description" content="A free, plain-language guide to Git and GitHub for learners, from first account to pull requests, by Fahimuddin Shaik.">
+<meta name="author" content="Fahimuddin Shaik">
+<style>
+:root{--g:#14532d;--gd:#0b3a21;--gx:#031b0d;--cream:#faf6ea;--ink:#1c2420;--amber:#b45309;--line:#d9d3bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:17px/1.7 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream)}
+.cover{background:linear-gradient(135deg,var(--gx),var(--gd) 55%,var(--g));color:#fff;padding:64px 24px 56px;text-align:center}
+.cover h1{font:800 clamp(30px,5vw,52px)/1.15 system-ui,Segoe UI,Arial,sans-serif;margin:0 0 10px}
+.cover .sub{font:600 18px system-ui,sans-serif;color:#fcd34d;margin:0 0 22px}
+.cover p{max-width:none}
+.cover .by{font:16px system-ui,sans-serif;opacity:.95}
+.badges{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.badges span,.badges a{font:600 13px system-ui,sans-serif;border:1.5px solid #fcd34d;color:#fcd34d;padding:6px 14px;border-radius:99px;text-decoration:none}
+.badges a.fill{background:#fcd34d;color:var(--gx)}
+.wrap{display:flex;max-width:1180px;margin:0 auto;gap:36px;padding:0 20px}
+aside{flex:0 0 270px;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:28px 0;font:14px/1.35 system-ui,sans-serif}
+aside b{display:block;color:var(--g);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+aside a{display:block;padding:7px 10px;color:var(--ink);text-decoration:none;border-left:3px solid transparent;border-radius:0 6px 6px 0}
+aside a:hover,aside a.on{background:#fff;border-left-color:var(--amber);color:var(--g)}
+main{flex:1;min-width:0;padding:30px 0 70px}
+h2{font:800 28px/1.25 system-ui,sans-serif;color:var(--g);margin:2.2em 0 .5em;padding-bottom:8px;border-bottom:3px solid var(--amber)}
+h2:first-child{margin-top:0}
+h3{font:700 20px/1.3 system-ui,sans-serif;color:var(--gd);margin:1.7em 0 .4em}
+p,li{max-width:70ch}code{font:14.5px Consolas,Menlo,monospace;background:#efe8cf;padding:2px 6px;border-radius:5px;color:#4a2c06}
+.cb{position:relative;margin:14px 0}.cb pre{margin:0;background:var(--gx);color:#e8f5e9;padding:16px 18px;border-radius:10px;overflow:auto}
+.cb pre code{background:none;color:inherit;padding:0;font-size:14px}
+.cp{position:absolute;top:8px;right:8px;font:600 12px system-ui;background:#fcd34d;color:var(--gx);border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.tw{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font:15px/1.5 system-ui,sans-serif}
+th{background:var(--g);color:#fff;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#faf8ef}
+ul li input{margin-right:8px}
+footer{background:var(--gx);color:#d6e6da;font:14px/1.6 system-ui,sans-serif;padding:34px 24px;text-align:center}
+footer a{color:#fcd34d}
+@media(max-width:860px){.wrap{display:block}aside{position:static;max-height:none;padding:18px 0;border-bottom:1px solid var(--line)}}
+@media print{aside,.cp,.badges{display:none}.cover{padding:30px}body{font-size:12pt}.wrap{display:block}h2{break-after:avoid}.cb,.tw{break-inside:avoid}}
+</style></head><body>
+<header class="cover"><h1>GitHub Made Simple</h1><p class="sub">Beginner to Moderate Guide Book</p>
+<p class="by">By Fahimuddin Shaik &middot; Prepared 27 November 2026</p>
+<p class="by">Learn Git and GitHub from zero, with small words, short steps and real examples.</p>
+<div class="badges"><span>Beginner: Chapters 1&ndash;3</span><span>Middle: Chapters 4&ndash;6</span><span>Moderate: Chapter 7</span><a class="fill" href="GitHub-Made-Simple.pdf">Download PDF</a></div></header>
+<div class="wrap"><aside><b>Contents</b><a href="#welcome-to-this-book">Welcome to This Book</a><a href="#why-use-github-the-big-advantages">Why Use GitHub? The Big Advantages</a><a href="#key-words-explained-simply">Key Words Explained Simply</a><a href="#chapter-1-get-ready-account-install-setup">Chapter 1: Get Ready (Account, Install, Setup)</a><a href="#chapter-2-your-first-repository">Chapter 2: Your First Repository</a><a href="#chapter-3-daily-git-commands">Chapter 3: Daily Git Commands</a><a href="#chapter-4-branches-and-merging">Chapter 4: Branches and Merging</a><a href="#chapter-5-pull-requests-forks-and-teamwork">Chapter 5: Pull Requests, Forks and Teamwork</a><a href="#chapter-6-readme-gitignore-issues-projects-and-releases">Chapter 6: README, .gitignore, Issues, Projects and Releases</a><a href="#chapter-7-moderate-level-skills">Chapter 7: Moderate Level Skills</a><a href="#one-page-cheat-sheet">One-Page Cheat Sheet</a><a href="#tips-and-tricks-to-excel">Tips and Tricks to Excel</a><a href="#common-mistakes-and-how-to-fix-them">Common Mistakes and How to Fix Them</a><a href="#four-week-practice-plan">Four-Week Practice Plan</a></aside><main><h2 id="welcome-to-this-book">Welcome to This Book</h2>
+<p>This book teaches you Git and GitHub from zero. You do not need any earlier knowledge. If you can use a computer and type a few lines, you can learn everything here. Every chapter uses small words, short steps and real examples that you can try on your own computer.</p>
+<p>The book has three levels. <strong>Beginner</strong> (Chapters 1 to 3) shows you how to make an account, save your work and send it online. <strong>Middle</strong> (Chapters 4 to 6) shows you how to work with branches, teammates and project pages. <strong>Moderate</strong> (Chapter 7) shows you how to fix problems, undo mistakes and automate work. At the end you will find a one-page cheat sheet, tips to become very good, a list of common mistakes, and a four-week practice plan.</p>
+<p>How to read this book: do not just read. Open your computer and type each command yourself. Learning GitHub is like learning to ride a cycle. You learn by doing, and you become faster each day. Spend 30 minutes a day and in four weeks you will feel confident.</p>
+<h2 id="why-use-github-the-big-advantages">Why Use GitHub? The Big Advantages</h2>
+<p>GitHub is a website where people keep their projects, share them and work together. It is used by students, teachers, researchers, small shops and very large companies. Here are the main advantages, explained in simple words.</p>
+<ol>
+<li><strong>Nothing is ever lost.</strong> Every time you save a version, GitHub remembers it. If you make a mistake today, you can go back to yesterday's version in seconds.</li>
+<li><strong>Your work is safe online.</strong> If your laptop breaks or is stolen, your project is still stored safely on GitHub. You can download it on any other computer.</li>
+<li><strong>Easy teamwork.</strong> Many people can work on the same project at the same time without spoiling each other's work. Each person works on a separate copy and joins it later.</li>
+<li><strong>Full history.</strong> You can see who changed what, when, and why. This is very helpful for a group project, a college project or a research paper.</li>
+<li><strong>Free to start.</strong> A free account lets you make unlimited public and private projects. Students can also get extra free tools through the GitHub Student Developer Pack.</li>
+<li><strong>Your online resume.</strong> Employers and professors can see your projects on your profile. A good GitHub page shows your skills better than words.</li>
+<li><strong>Free website hosting.</strong> With GitHub Pages you can put a simple website online without paying anything.</li>
+<li><strong>Automatic work.</strong> With GitHub Actions the computer can test your code or build your files for you each time you save.</li>
+<li><strong>Learn from others.</strong> Millions of open projects are there for you to read, copy (with permission) and improve.</li>
+<li><strong>Not only for code.</strong> You can keep notes, thesis chapters, data files, lecture slides and documents. Anything you edit again and again is a good fit.</li>
+</ol>
+<h2 id="key-words-explained-simply">Key Words Explained Simply</h2>
+<p>Before we start, learn these words. They appear everywhere in this book.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>A free program on your computer that remembers every version of your files.</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>A website that stores your Git projects online and helps people work together.</td>
+</tr>
+<tr>
+<td>Repository (repo)</td>
+<td>A project folder that Git watches. It holds your files and their full history.</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>A saved snapshot of your work, with a short message that says what changed.</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>A separate line of work. You can try new ideas without touching the main work.</td>
+</tr>
+<tr>
+<td>Main</td>
+<td>The default branch. It should always hold your good, working version.</td>
+</tr>
+<tr>
+<td>Clone</td>
+<td>Download a full copy of an online repo to your computer.</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Send your saved commits from your computer up to GitHub.</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td>Bring the latest changes from GitHub down to your computer.</td>
+</tr>
+<tr>
+<td>Fork</td>
+<td>Your own copy of someone else's repo on GitHub.</td>
+</tr>
+<tr>
+<td>Pull request (PR)</td>
+<td>A request that says: please review my changes and add them to the project.</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>Join the changes of one branch into another branch.</td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>A clash when two people change the same line. You must choose which one to keep.</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>The online copy of your repo. Usually it is named origin.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Remember: <strong>Git</strong> is the tool, <strong>GitHub</strong> is the place. You can use Git without GitHub, but GitHub makes Git far more useful.</p>
+<h2 id="chapter-1-get-ready-account-install-setup">Chapter 1: Get Ready (Account, Install, Setup)</h2>
+<p>This chapter takes about 20 minutes. You need only an email address and an internet connection.</p>
+<h3 id="step-1-make-a-github-account">Step 1: Make a GitHub account</h3>
+<ol>
+<li>Open github.com in your browser and click <strong>Sign up</strong>.</li>
+<li>Type your email, make a strong password and choose a username. Pick a simple, professional name, because it becomes your web address (github.com/yourname).</li>
+<li>Verify your email with the code GitHub sends you.</li>
+<li>Turn on two-factor login in Settings, under Password and authentication. This keeps your account safe.</li>
+</ol>
+<h3 id="step-2-install-git">Step 2: Install Git</h3>
+<ul>
+<li><strong>Windows:</strong> download Git from git-scm.com and run the installer. Keep the default choices and click Next until it finishes.</li>
+<li><strong>Mac:</strong> open the Terminal app and type <code>git --version</code>. If Git is missing, your Mac offers to install it.</li>
+<li><strong>Linux (Ubuntu):</strong> type <code>sudo apt install git</code> in the terminal.</li>
+</ul>
+<p>To check it works, open a terminal (on Windows use Git Bash) and type:</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git --version
+</code></pre></div>
+<p>You should see a version number. That means Git is ready.</p>
+<h3 id="step-3-tell-git-who-you-are">Step 3: Tell Git who you are</h3>
+<p>Git writes your name on every save. Set it one time only. Use the same email as your GitHub account.</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+git config --global init.defaultBranch main
+</code></pre></div>
+<h3 id="step-4-optional-but-helpful-tools">Step 4: Optional but helpful tools</h3>
+<p>Install a friendly editor such as Visual Studio Code. It has Git buttons built in. You can also try GitHub Desktop, a free app that gives you buttons instead of commands. We use commands in this book, because commands teach you what is really happening.</p>
+<h2 id="chapter-2-your-first-repository">Chapter 2: Your First Repository</h2>
+<p>Now we make a real project and put it on GitHub. Follow the steps in order.</p>
+<h3 id="part-a-make-the-repo-on-github">Part A: Make the repo on GitHub</h3>
+<ol>
+<li>Log in to GitHub. Click the <strong>+</strong> sign at the top right, then <strong>New repository</strong>.</li>
+<li>Name it <code>my-first-repo</code>. Add a short description.</li>
+<li>Choose <strong>Public</strong> (everyone can see) or <strong>Private</strong> (only you).</li>
+<li>Tick <strong>Add a README file</strong>. Click <strong>Create repository</strong>.</li>
+</ol>
+<h3 id="part-b-download-it-to-your-computer">Part B: Download it to your computer</h3>
+<p>Open the green <strong>Code</strong> button, copy the web address (HTTPS), then type this in your terminal:</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git clone https://github.com/yourname/my-first-repo.git
+cd my-first-repo
+</code></pre></div>
+<h3 id="part-c-make-a-change-and-save-it">Part C: Make a change and save it</h3>
+<ol>
+<li>Open the folder and make a new file called <code>notes.txt</code>. Write one line inside it.</li>
+<li>Check what Git sees:</li>
+</ol>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git status
+</code></pre></div>
+<ol>
+<li>Tell Git to include the file in your next save (this is called staging):</li>
+</ol>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git add notes.txt
+</code></pre></div>
+<ol>
+<li>Save the snapshot with a clear message:</li>
+</ol>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git commit -m &quot;Add my first notes file&quot;
+</code></pre></div>
+<ol>
+<li>Send it to GitHub:</li>
+</ol>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git push
+</code></pre></div>
+<p>Refresh your repo page on GitHub. Your new file is there. Congratulations, you have used the full basic cycle!</p>
+<h3 id="the-three-areas-very-important-idea">The three areas (very important idea)</h3>
+<p>Think of sending a parcel. <strong>Working folder</strong> is where you pack things. <strong>Staging area</strong> is the box you have closed and labelled (<code>git add</code>). <strong>Repository</strong> is the parcel handed to the post office (<code>git commit</code>). <strong>GitHub</strong> is the destination (<code>git push</code>). Only things you add and commit are saved in history.</p>
+<h2 id="chapter-3-daily-git-commands">Chapter 3: Daily Git Commands</h2>
+<p>These commands are 90 percent of what you will type every day. Learn them well.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code></td>
+<td>Shows which files are changed, staged or new. Use it often.</td>
+</tr>
+<tr>
+<td><code>git add file</code></td>
+<td>Stages one file for the next commit.</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Stages all changed files in the folder.</td>
+</tr>
+<tr>
+<td><code>git commit -m "message"</code></td>
+<td>Saves a snapshot with a message.</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>Uploads your commits to GitHub.</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Downloads new changes from GitHub.</td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>Shows a short list of past commits.</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>Shows exactly which lines you changed.</td>
+</tr>
+<tr>
+<td><code>git restore file</code></td>
+<td>Throws away your unsaved changes in that file.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-daily-routine">The daily routine</h3>
+<ol>
+<li>Start your day with <code>git pull</code>, so you have the newest work.</li>
+<li>Do your work and save your files.</li>
+<li>Look with <code>git status</code> and <code>git diff</code>.</li>
+<li>Run <code>git add .</code> and then <code>git commit -m "clear message"</code>.</li>
+<li>Finish with <code>git push</code>.</li>
+</ol>
+<h3 id="how-to-write-a-good-commit-message">How to write a good commit message</h3>
+<p>Write in present tense and say what the change does. Good: "Fix spelling in chapter 2". Poor: "changes" or "asdf". Keep it under 60 characters. Make small commits often, one idea per commit. Small commits are easy to understand and easy to undo.</p>
+<h2 id="chapter-4-branches-and-merging">Chapter 4: Branches and Merging</h2>
+<p>A branch is a safe side road. You try a new idea there, and the main road stays clean. When the idea works, you join the road back. This is the most useful skill in Git.</p>
+<h3 id="basic-branch-commands">Basic branch commands</h3>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git branch                      # list branches
+git switch -c add-contact-page  # make a new branch and move to it
+git switch main                 # go back to main
+git branch -d add-contact-page  # delete a finished branch
+</code></pre></div>
+<h3 id="a-full-example">A full example</h3>
+<ol>
+<li>Make a branch: <code>git switch -c add-contact-page</code>.</li>
+<li>Edit files, then <code>git add .</code> and <code>git commit -m "Add contact page"</code>.</li>
+<li>Send the branch to GitHub: <code>git push -u origin add-contact-page</code>.</li>
+<li>Go back to main: <code>git switch main</code>.</li>
+<li>Join the work in: <code>git merge add-contact-page</code>.</li>
+<li>Push main: <code>git push</code>.</li>
+</ol>
+<h3 id="branch-naming-tips">Branch naming tips</h3>
+<p>Use short names with small letters and dashes. Say what the branch does: <code>fix-login-bug</code>, <code>add-search</code>, <code>update-readme</code>. Avoid names like <code>test1</code> or <code>mybranch</code>.</p>
+<h3 id="golden-rule">Golden rule</h3>
+<p>Keep <strong>main</strong> clean and working. Do all new work on a separate branch.</p>
+<h2 id="chapter-5-pull-requests-forks-and-teamwork">Chapter 5: Pull Requests, Forks and Teamwork</h2>
+<p>This chapter shows how people work together on GitHub. It is also how you help in other people's open projects.</p>
+<h3 id="what-is-a-pull-request">What is a pull request?</h3>
+<p>A pull request, or PR, is a polite message to the project owner. It says: "I made these changes on my branch. Please look and add them." Teammates can read every changed line, write comments, ask for fixes and then approve.</p>
+<h3 id="how-to-make-a-pull-request">How to make a pull request</h3>
+<ol>
+<li>Push your branch to GitHub.</li>
+<li>Open your repo page. Click the yellow <strong>Compare &amp; pull request</strong> button.</li>
+<li>Write a clear title and a short description. Explain what changed and why.</li>
+<li>Pick a reviewer on the right side. Click <strong>Create pull request</strong>.</li>
+<li>Answer comments and push more commits if needed. They join the same PR.</li>
+<li>After approval, click <strong>Merge pull request</strong>, then <strong>Delete branch</strong>.</li>
+</ol>
+<h3 id="working-on-someone-else-s-project-fork-method">Working on someone else's project (fork method)</h3>
+<ol>
+<li>Click <strong>Fork</strong> on their repo. You now own a copy.</li>
+<li>Clone your copy and make a branch.</li>
+<li>Make your change, commit and push to your fork.</li>
+<li>Open a pull request from your fork to the original repo.</li>
+</ol>
+<h3 id="good-teamwork-habits">Good teamwork habits</h3>
+<ul>
+<li>Pull before you start work, every time.</li>
+<li>Keep pull requests small and focused on one thing.</li>
+<li>Be kind and clear in review comments. Say "please change" and give a reason.</li>
+<li>Never push straight to main in a team project. Use a pull request.</li>
+<li>Use the <strong>Settings, Branches</strong> page to protect main so it needs one approval.</li>
+</ul>
+<h2 id="chapter-6-readme-gitignore-issues-projects-and-releases">Chapter 6: README, .gitignore, Issues, Projects and Releases</h2>
+<p>These are the tools that make a repo look neat and run smoothly.</p>
+<h3 id="readme-md-the-front-door">README.md: the front door</h3>
+<p>The README is the first page people see. Write it in Markdown. A good README has the project name, one line about what it does, how to install or use it, a screenshot if possible, and your contact. Use <code>#</code> for a big heading, <code>##</code> for a smaller heading, <code>**bold**</code> for strong words and <code>-</code> for bullet points.</p>
+<h3 id="gitignore-files-git-should-skip">.gitignore: files Git should skip</h3>
+<p>Some files should never go online, such as passwords, large data files and temporary files. Make a file named <code>.gitignore</code> and list what to skip, one per line:</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>.env
+*.log
+node_modules/
+.DS_Store
+</code></pre></div>
+<p>Never upload passwords or secret keys. If you do by mistake, change the password at once.</p>
+<h3 id="issues-your-to-do-and-bug-list">Issues: your to-do and bug list</h3>
+<p>Click the <strong>Issues</strong> tab and then <strong>New issue</strong> to note a bug, a task or an idea. Add labels such as bug or help wanted. Assign it to a person. Write "Fixes #12" in a pull request and the issue closes by itself when the PR is merged.</p>
+<h3 id="projects-a-simple-task-board">Projects: a simple task board</h3>
+<p>The <strong>Projects</strong> tab gives you a board with columns like To do, In progress and Done. Drag cards across as work moves. It is good for group projects and thesis planning.</p>
+<h3 id="releases-and-tags">Releases and tags</h3>
+<p>When a version is ready, mark it with a tag such as <code>v1.0</code>. In the <strong>Releases</strong> area you can attach files and notes so others can download that exact version.</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git tag v1.0
+git push origin v1.0
+</code></pre></div>
+<h3 id="license">License</h3>
+<p>Add a LICENSE file so people know how they may use your work. The MIT license is simple and common. GitHub can add one for you when you make the repo.</p>
+<h2 id="chapter-7-moderate-level-skills">Chapter 7: Moderate Level Skills</h2>
+<p>Once the basics feel easy, learn these. They solve the problems that every real user meets.</p>
+<h3 id="1-fix-a-merge-conflict">1. Fix a merge conflict</h3>
+<p>A conflict happens when two branches change the same line. Git stops and marks the file like this:</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+your version of the line
+=======
+the other person's version
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; other-branch
+</code></pre></div>
+<p>To fix it: open the file, keep the lines you want, delete the three marker lines, save, then run <code>git add file</code> and <code>git commit</code>. Do not panic. Conflicts are normal.</p>
+<h3 id="2-undo-mistakes">2. Undo mistakes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Throw away unsaved changes in a file</td>
+<td><code>git restore file</code></td>
+</tr>
+<tr>
+<td>Remove a file from staging</td>
+<td><code>git restore --staged file</code></td>
+</tr>
+<tr>
+<td>Fix the last commit message</td>
+<td><code>git commit --amend -m "new message"</code></td>
+</tr>
+<tr>
+<td>Undo a commit safely (keeps history)</td>
+<td><code>git revert commit-id</code></td>
+</tr>
+<tr>
+<td>Move back and delete later commits (local only)</td>
+<td><code>git reset --hard commit-id</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Warning: <code>git reset --hard</code> deletes work for good. Do not use it on commits you already pushed.</p>
+<h3 id="3-stash-put-work-aside">3. Stash: put work aside</h3>
+<p>If you must switch branches but your work is not ready, hide it for now:</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git stash
+git switch other-branch
+git switch -
+git stash pop
+</code></pre></div>
+<h3 id="4-ssh-keys-log-in-without-typing-a-password">4. SSH keys: log in without typing a password</h3>
+<ol>
+<li>Run <code>ssh-keygen -t ed25519 -C "you@example.com"</code> and press Enter for the defaults.</li>
+<li>Copy the public key file (the one ending in <code>.pub</code>).</li>
+<li>In GitHub go to Settings, <strong>SSH and GPG keys</strong>, <strong>New SSH key</strong>, and paste it.</li>
+<li>Test with <code>ssh -T git@github.com</code>.</li>
+</ol>
+<p>Never share the private key, the file without <code>.pub</code>.</p>
+<h3 id="5-rebase-a-tidier-history-use-with-care">5. Rebase: a tidier history (use with care)</h3>
+<p><code>git rebase main</code> moves your branch so it starts from the newest main. It makes a straight, clean history. Only rebase branches that you alone are using. Never rebase a branch others have pulled.</p>
+<h3 id="6-github-pages-a-free-website">6. GitHub Pages: a free website</h3>
+<p>Go to your repo, <strong>Settings</strong>, <strong>Pages</strong>. Choose the branch and folder, then save. In a minute GitHub gives you a web address such as yourname.github.io/my-first-repo. It is perfect for a portfolio, a class project page or a research group page.</p>
+<h3 id="7-github-actions-let-the-computer-do-chores">7. GitHub Actions: let the computer do chores</h3>
+<p>Actions run tasks when something happens, for example when you push. Make a file at <code>.github/workflows/test.yml</code>. A tiny example that checks your work on every push:</p>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>name: Check
+on: [push]
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo &quot;All good&quot;
+</code></pre></div>
+<h3 id="8-other-useful-features">8. Other useful features</h3>
+<ul>
+<li><strong>Gists:</strong> share a small code snippet or note quickly.</li>
+<li><strong>Codespaces:</strong> a ready coding computer inside your browser.</li>
+<li><strong>Dependabot:</strong> warns you when a tool you use has a security problem.</li>
+<li><strong>Search:</strong> press <code>/</code> on GitHub to search code, repos and people.</li>
+<li><strong>Stars and Watch:</strong> save repos you like and follow their news.</li>
+</ul>
+<h2 id="one-page-cheat-sheet">One-Page Cheat Sheet</h2>
+<p>Keep this page near you while you practice.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set your name</td>
+<td><code>git config --global user.name "Name"</code></td>
+</tr>
+<tr>
+<td>Set your email</td>
+<td><code>git config --global user.email "mail"</code></td>
+</tr>
+<tr>
+<td>Start a new repo here</td>
+<td><code>git init</code></td>
+</tr>
+<tr>
+<td>Download a repo</td>
+<td><code>git clone URL</code></td>
+</tr>
+<tr>
+<td>See changes</td>
+<td><code>git status</code> and <code>git diff</code></td>
+</tr>
+<tr>
+<td>Stage all files</td>
+<td><code>git add .</code></td>
+</tr>
+<tr>
+<td>Save a snapshot</td>
+<td><code>git commit -m "message"</code></td>
+</tr>
+<tr>
+<td>Upload to GitHub</td>
+<td><code>git push</code></td>
+</tr>
+<tr>
+<td>Download new work</td>
+<td><code>git pull</code></td>
+</tr>
+<tr>
+<td>Link a repo to GitHub</td>
+<td><code>git remote add origin URL</code></td>
+</tr>
+<tr>
+<td>See history</td>
+<td><code>git log --oneline --graph</code></td>
+</tr>
+<tr>
+<td>List branches</td>
+<td><code>git branch</code></td>
+</tr>
+<tr>
+<td>New branch and move to it</td>
+<td><code>git switch -c name</code></td>
+</tr>
+<tr>
+<td>Move to a branch</td>
+<td><code>git switch name</code></td>
+</tr>
+<tr>
+<td>Join a branch into current</td>
+<td><code>git merge name</code></td>
+</tr>
+<tr>
+<td>Delete a branch</td>
+<td><code>git branch -d name</code></td>
+</tr>
+<tr>
+<td>Put work aside</td>
+<td><code>git stash</code> and <code>git stash pop</code></td>
+</tr>
+<tr>
+<td>Undo unsaved change</td>
+<td><code>git restore file</code></td>
+</tr>
+<tr>
+<td>Unstage a file</td>
+<td><code>git restore --staged file</code></td>
+</tr>
+<tr>
+<td>Fix last message</td>
+<td><code>git commit --amend</code></td>
+</tr>
+<tr>
+<td>Undo a commit safely</td>
+<td><code>git revert id</code></td>
+</tr>
+<tr>
+<td>Make a version tag</td>
+<td><code>git tag v1.0</code></td>
+</tr>
+<tr>
+<td>Get latest without joining</td>
+<td><code>git fetch</code></td>
+</tr>
+<tr>
+<td>Show a file's author per line</td>
+<td><code>git blame file</code></td>
+</tr>
+<tr>
+<td>Hide a file from Git</td>
+<td>add its name to <code>.gitignore</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shortcuts-on-the-github-website">Shortcuts on the GitHub website</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Jump to the search box</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Search files inside a repo</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Open the repo in a web editor</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Show all keyboard shortcuts</td>
+</tr>
+<tr>
+<td><code>g</code> then <code>i</code></td>
+<td>Go to Issues</td>
+</tr>
+<tr>
+<td><code>g</code> then <code>p</code></td>
+<td>Go to Pull requests</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tips-and-tricks-to-excel">Tips and Tricks to Excel</h2>
+<p>These habits separate a beginner from a strong GitHub user.</p>
+<ol>
+<li><strong>Commit small and often.</strong> One idea per commit. It is easier to review and easier to undo.</li>
+<li><strong>Write clear messages.</strong> Your future self will thank you.</li>
+<li><strong>Use branches for everything.</strong> Never work straight on main in a team.</li>
+<li><strong>Run </strong><strong><em>*</em>* all the time.</strong> It is free and it tells you where you stand.</li>
+<li><strong>Pull before you push.</strong> This avoids most conflicts.</li>
+<li><strong>Make a great README.</strong> Add what, why, how and a picture. It is your project's face.</li>
+<li><strong>Fill your profile.</strong> Add a photo, a short bio and pin your best six repos. Create a repo named exactly like your username with a README to get a profile page.</li>
+<li><strong>Use aliases to save typing.</strong> For example, <code>git config --global alias.st status</code> lets you type <code>git st</code>.</li>
+<li><strong>Read other people's code.</strong> Star good projects and study how they are organised.</li>
+<li><strong>Join open source.</strong> Look for issues labelled "good first issue". Even fixing a spelling error in a README is a real contribution.</li>
+<li><strong>Keep secrets out.</strong> Use <code>.gitignore</code> and never commit passwords, API keys or private data.</li>
+<li><strong>Turn on two-factor login</strong> and use SSH keys for a safer account.</li>
+<li><strong>Practise daily.</strong> Make a small commit every day and the green squares on your profile grow. Steady practice beats long, rare sessions.</li>
+<li><strong>Learn by breaking things.</strong> Make a practice repo and try conflicts, resets and rebases there, where mistakes cost nothing.</li>
+</ol>
+<h3 id="handy-alias-list">Handy alias list</h3>
+<div class="cb"><button class="cp" type="button">Copy</button><pre><code>git config --global alias.st status
+git config --global alias.co switch
+git config --global alias.lg &quot;log --oneline --graph --all&quot;
+</code></pre></div>
+<h2 id="common-mistakes-and-how-to-fix-them">Common Mistakes and How to Fix Them</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Why it happens</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fatal: not a git repository</code></td>
+<td>You are in the wrong folder.</td>
+<td>Use <code>cd</code> to enter your project folder, or run <code>git init</code>.</td>
+</tr>
+<tr>
+<td>Push is rejected</td>
+<td>GitHub has newer work than you.</td>
+<td>Run <code>git pull</code>, fix any conflict, then <code>git push</code> again.</td>
+</tr>
+<tr>
+<td>Password login fails</td>
+<td>GitHub no longer accepts account passwords for Git.</td>
+<td>Use a personal access token or an SSH key.</td>
+</tr>
+<tr>
+<td>Committed a secret by mistake</td>
+<td>The file was not in <code>.gitignore</code>.</td>
+<td>Change the secret at once, then remove the file from history.</td>
+</tr>
+<tr>
+<td>Wrong branch</td>
+<td>You forgot to check.</td>
+<td>Run <code>git status</code>. Use <code>git stash</code> and move to the right branch.</td>
+</tr>
+<tr>
+<td>Empty folder not saved</td>
+<td>Git tracks files, not empty folders.</td>
+<td>Add a small file such as <code>.gitkeep</code> inside it.</td>
+</tr>
+<tr>
+<td>Lost commits after reset</td>
+<td><code>reset --hard</code> deleted them.</td>
+<td>Run <code>git reflog</code>, find the old commit id and use <code>git reset --hard id</code>.</td>
+</tr>
+<tr>
+<td>Very large files rejected</td>
+<td>GitHub blocks files over 100 MB.</td>
+<td>Keep big data outside the repo or use Git LFS.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rule-of-thumb">Rule of thumb</h3>
+<p>When unsure, run <code>git status</code>. Read the message slowly. Git usually tells you the next command to type.</p>
+<h2 id="four-week-practice-plan">Four-Week Practice Plan</h2>
+<p>A small daily habit works better than one long weekend. Give yourself 30 minutes a day.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Goal</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Week 1</td>
+<td>Basics</td>
+<td>Make an account, install Git, make a repo, do 10 commits and pushes. Learn status, add, commit, push, pull.</td>
+</tr>
+<tr>
+<td>Week 2</td>
+<td>Branches</td>
+<td>Make three branches, merge them, create one deliberate conflict and fix it.</td>
+</tr>
+<tr>
+<td>Week 3</td>
+<td>Teamwork</td>
+<td>Ask a friend to join. Use pull requests, issues and reviews. Fork one open project and fix a typo.</td>
+</tr>
+<tr>
+<td>Week 4</td>
+<td>Moderate skills</td>
+<td>Set up SSH, publish a GitHub Pages site, add a simple Action, and make a profile README.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="final-test-can-you-do-these-without-looking">Final test: can you do these without looking?</h3>
+<ul>
+<li>Make a repo, clone it, edit, commit and push.</li>
+<li>Make a branch, push it and open a pull request.</li>
+<li>Fix a merge conflict.</li>
+<li>Undo a bad commit safely.</li>
+<li>Write a clear README and a .gitignore.</li>
+<li>Publish a free website with GitHub Pages.</li>
+</ul>
+<h3 id="last-words">Last words</h3>
+<p>Everyone makes mistakes with Git in the beginning, even experts. The good news is that Git was built to forgive mistakes, because almost everything can be recovered. Stay calm, read the messages, practise a little every day, and soon GitHub will feel as easy as saving a file. Best wishes on your journey.</p></main></div>
+<footer>Free to read and share with credit (CC BY 4.0). &copy; 2026 Fahimuddin Shaik.<br>
+GitHub and Git are trademarks of their owners. This book is independent and not affiliated with or endorsed by GitHub, Inc. See <a href="https://github.com/fahim6285/github-made-simple/blob/main/DISCLAIMER.md">DISCLAIMER</a>.<br>
+<a href="https://github.com/fahim6285/github-made-simple">Source on GitHub</a> &middot; Spotted a mistake? Open an Issue.</footer>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){var t=b.parentNode.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'});setTimeout(function(){b.textContent='Copy'},1600)}});
+var links=[].slice.call(document.querySelectorAll('aside a')),hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+addEventListener('scroll',function(){var y=scrollY+60,k=0;hs.forEach(function(h,i){if(h.offsetTop<=y)k=i});links.forEach(function(a,i){a.classList.toggle('on',i===k)})});
+</script></body></html>

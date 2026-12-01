@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this book, please cite it as below.
+title: "GitHub Made Simple: Beginner to Moderate Guide Book"
+type: book
+authors: [{family-names: Shaik, given-names: Fahimuddin}]
+repository-code: https://github.com/fahim6285/github-made-simple
+url: https://fahim6285.github.io/github-made-simple/
+license: CC-BY-4.0
+date-released: 2026-11-27
+abstract: A free, plain-language guide to Git and GitHub for beginners, from creating an account to branches, pull requests, GitHub Pages and Actions.
